@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Projeto JMJ | Brownie dos Primos</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Sora:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Inter',sans-serif;
+background:#0f0f11;
+color:#f5f5f5;
+overflow-x:hidden;
+}
+
+/* FUNDO */
+
+.bg{
+position:fixed;
+inset:0;
+z-index:-10;
+overflow:hidden;
+background:
+radial-gradient(circle at top left,#3d2418 0%,transparent 30%),
+radial-gradient(circle at bottom right,#1f1510 0%,transparent 35%),
+#0f0f11;
+}
+
+.blur{
+position:absolute;
+border-radius:50%;
+filter:blur(140px);
+opacity:.35;
+}
+
+.blur1{
+width:500px;
+height:500px;
+background:#8b5e45;
+top:-150px;
+left:-120px;
+}
+
+.blur2{
+width:600px;
+height:600px;
+background:#4f3123;
+bottom:-250px;
+right:-200px;
+}
+
+/* NAV */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:22px 7%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:999;
+backdrop-filter:blur(20px);
+background:rgba(15,15,17,.6);
+border-bottom:1px solid rgba(255,255,255,.06);
+}
+
+.logo{
+font-family:'Sora',sans-serif;
+font-size:26px;
+font-weight:800;
+letter-spacing:-1px;
+}
+
+.logo span{
+color:#c48a67;
+}
+
+.menu{
+display:flex;
+gap:32px;
+align-items:center;
+}
+
+.menu a{
+text-decoration:none;
+color:#d3d3d3;
+font-size:15px;
+transition:.3s;
+}
+
+.menu a:hover{
+color:#ffffff;
+}
+
+.nav-button{
+padding:14px 22px;
+border-radius:14px;
+background:#c48a67;
+color:#111;
+font-weight:700;
+}
+
+/* HERO */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:60px;
+padding:180px 7% 120px;
+}
+
+.hero-left{
+max-width:700px;
+}
+
+.badge{
+display:inline-flex;
+align-items:center;
+gap:10px;
+padding:12px 18px;
+border-radius:999px;
+background:rgba(255,255,255,.06);
+border:1px solid rgba(255,255,255,.08);
+margin-bottom:30px;
+font-size:14px;
+color:#d2d2d2;
+}
+
+.hero h1{
+font-family:'Sora',sans-serif;
+font-size:78px;
+line-height:1;
+letter-spacing:-4px;
+margin-bottom:28px;
+}
+
+.hero h1 span{
+color:#c48a67;
+}
+
+.hero p{
+font-size:19px;
+line-height:1.9;
+color:#b5b5b5;
+margin-bottom:40px;
+max-width:650px;
+}
+
+.hero-buttons{
+display:flex;
+gap:18px;
+flex-wrap:wrap;
+}
+
+.hero-buttons a{
+padding:18px 28px;
+text-decoration:none;
+border-radius:18px;
+font-weight:600;
+transition:.35s;
+}
+
+.primary{
+background:#c48a67;
+color:#111;
+}
+
+.secondary{
+background:rgba(255,255,255,.06);
+color:white;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.hero-buttons a:hover{
+transform:translateY(-6px);
+}
+
+.hero-card{
+animation:floatCard 5s ease-in-out infinite;
+width:420px;
+padding:35px;
+border-radius:32px;
+background:rgba(255,255,255,.05);
+border:1px solid rgba(255,255,255,.08);
+backdrop-filter:blur(20px);
+box-shadow:0 30px 80px rgba(0,0,0,.35);
+}
+
+.hero-card-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:35px;
+}
+
+.hero-card-top h3{
+font-size:18px;
+}
+
+.progress-circle{
+width:70px;
+height:70px;
+border-radius:50%;
+border:6px solid rgba(255,255,255,.08);
+display:flex;
+align-items:center;
+justify-content:center;
+font-weight:700;
+color:#c48a67;
+}
+
+.goal{
+margin-bottom:28px;
+}
+
+.goal span{
+color:#999;
+font-size:14px;
+}
+
+.goal h2{
+font-size:48px;
+margin-top:10px;
+}
+
+.progress-bar{
+height:14px;
+background:rgba(255,255,255,.08);
+border-radius:999px;
+overflow:hidden;
+margin-bottom:18px;
+}
+
+.progress-fill{
+width:42%;
+height:100%;
+background:linear-gradient(90deg,#c48a67,#e2b18e);
+animation:load 2s ease;
+}
+
+.card-info{
+display:flex;
+justify-content:space-between;
+font-size:14px;
+color:#b0b0b0;
+}
+
+/* SEÇÕES */
+
+section{
+padding:120px 7%;
+}
+
+.section-header{
+margin-bottom:70px;
+max-width:800px;
+}
+
+.section-header span{
+color:#c48a67;
+font-size:14px;
+text-transform:uppercase;
+letter-spacing:2px;
+}
+
+.section-header h2{
+font-family:'Sora',sans-serif;
+font-size:60px;
+line-height:1;
+letter-spacing:-3px;
+margin:20px 0;
+}
+
+.section-header p{
+font-size:18px;
+line-height:1.9;
+color:#b8b8b8;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:28px;
+}
+
+.card{
+padding:35px;
+border-radius:28px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.07);
+transition:.35s;
+position:relative;
+overflow:hidden;
+}
+
+.card:hover{
+transform:translateY(-10px);
+border-color:rgba(196,138,103,.4);
+}
+
+.card-number{
+font-size:14px;
+color:#8f8f8f;
+margin-bottom:20px;
+}
+
+.card h3{
+font-size:28px;
+margin-bottom:18px;
+}
+
+.card p{
+line-height:1.9;
+color:#b4b4b4;
+}
+
+/* TIMELINE */
+
+.timeline{
+display:grid;
+gap:25px;
+}
+
+.timeline-item{
+padding:30px;
+border-radius:24px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.07);
+display:flex;
+gap:25px;
+align-items:flex-start;
+}
+
+.timeline-year{
+min-width:100px;
+font-size:28px;
+font-weight:800;
+color:#c48a67;
+}
+
+.timeline-content h3{
+margin-bottom:10px;
+font-size:24px;
+}
+
+.timeline-content p{
+line-height:1.8;
+color:#b5b5b5;
+}
+
+/* PIX */
+
+.pix-box{
+padding:50px;
+border-radius:36px;
+background:linear-gradient(135deg,#1b1b1d,#262629);
+border:1px solid rgba(255,255,255,.08);
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.pix-box::before{
+content:'';
+position:absolute;
+width:400px;
+height:400px;
+background:radial-gradient(circle,#c48a6730 0%,transparent 70%);
+top:-200px;
+right:-100px;
+}
+
+.pix-box h2{
+font-size:54px;
+margin-bottom:20px;
+font-family:'Sora',sans-serif;
+position:relative;
+z-index:2;
+}
+
+.pix-box p{
+max-width:700px;
+margin:auto;
+line-height:1.9;
+color:#b5b5b5;
+margin-bottom:40px;
+position:relative;
+z-index:2;
+}
+
+.pix-key{
+font-size:42px;
+font-weight:800;
+margin-bottom:25px;
+position:relative;
+z-index:2;
+word-break:break-word;
+}
+
+.pix-buttons{
+display:flex;
+gap:18px;
+justify-content:center;
+flex-wrap:wrap;
+position:relative;
+z-index:2;
+}
+
+.pix-buttons button,
+.pix-buttons a{
+padding:18px 28px;
+border:none;
+border-radius:18px;
+font-size:15px;
+font-weight:600;
+cursor:pointer;
+text-decoration:none;
+transition:.35s;
+}
+
+.copy{
+animation:glow 3s infinite;
+background:#c48a67;
+color:#111;
+}
+
+.whatsapp{
+background:rgba(255,255,255,.06);
+color:white;
+border:1px solid rgba(255,255,255,.08);
+}
+
+.pix-buttons button:hover,
+.pix-buttons a:hover{
+transform:translateY(-6px);
+}
+
+/* FAQ */
+
+.faq{
+display:grid;
+gap:18px;
+}
+
+.faq-item{
+padding:28px;
+border-radius:22px;
+background:rgba(255,255,255,.04);
+border:1px solid rgba(255,255,255,.07);
+cursor:pointer;
+transition:.3s;
+}
+
+.faq-item:hover{
+border-color:rgba(196,138,103,.4);
+}
+
+.faq-question{
+display:flex;
+justify-content:space-between;
+align-items:center;
+font-size:18px;
+font-weight:600;
+}
+
+.faq-answer{
+max-height:0;
+overflow:hidden;
+transition:.4s ease;
+color:#b5b5b5;
+line-height:1.9;
+}
+
+.faq-item.active .faq-answer{
+max-height:200px;
+padding-top:18px;
+}
+
+/* FOOTER */
+
+footer{
+padding:60px 7%;
+border-top:1px solid rgba(255,255,255,.06);
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:20px;
+color:#9e9e9e;
+}
+
+footer a{
+color:#c48a67;
+text-decoration:none;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes floatCard{
+0%{
+transform:translateY(0px);
+}
+50%{
+transform:translateY(-12px);
+}
+100%{
+transform:translateY(0px);
+}
+}
+
+@keyframes glow{
+0%{
+box-shadow:0 0 0 rgba(196,138,103,0);
+}
+50%{
+box-shadow:0 0 40px rgba(196,138,103,.25);
+}
+100%{
+box-shadow:0 0 0 rgba(196,138,103,0);
+}
+}
+
+@keyframes load{
+from{
+width:0;
+}
+}
+
+.fade{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+/* RESPONSIVO */
+
+@media(max-width:1100px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+}
+
+.hero-left{
+max-width:100%;
+}
+
+.hero-buttons{
+justify-content:center;
+}
+
+}
+
+@media(max-width:900px){
+
+.menu{
+display:none;
+}
+
+.hero h1{
+font-size:52px;
+}
+
+.section-header h2{
+font-size:42px;
+}
+
+.pix-box h2{
+font-size:40px;
+}
+
+.pix-key{
+font-size:28px;
+}
+
+.hero-card{
+width:100%;
+}
+
+.timeline-item{
+flex-direction:column;
+}
+
+footer{
+flex-direction:column;
+text-align:center;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<div class="bg">
+<div class="blur blur1"></div>
+<div class="blur blur2"></div>
+</div>
+
+<nav>
+<div class="logo">Projeto <span>JMJ</span></div>
+
+<div class="menu">
+<a href="#inicio">Início</a>
+<a href="#historia">História</a>
+<a href="#objetivo">Objetivo</a>
+<a href="#apoio">Apoio</a>
+<a href="#faq">Dúvidas</a>
+<a href="#doar" class="nav-button">Doar</a>
+</div>
+</nav>
+
+<section class="hero" id="inicio">
+
+<div class="hero-left fade">
+
+<div class="badge">
+Projeto independente • Jornada Mundial da Juventude
+</div>
+
+<h1>
+Transformando um sonho em uma <span>missão</span>
+</h1>
+
+<p>
+Somos dois primos que receberam a oportunidade de participar da Jornada Mundial da Juventude. Entre os semáforos, os brownies e o apoio das pessoas, estamos construindo essa caminhada com muito esforço, dedicação e fé.
+</p>
+
+<div class="hero-buttons">
+<a href="#doar" class="primary">Contribuir agora</a>
+<a href="#historia" class="secondary">Conhecer a história</a>
+</div>
+
+</div>
+
+<div class="hero-card fade">
+
+<div class="hero-card-top">
+<h3>Uma caminhada construída com apoio</h3>
+</div>
+
+<div class="goal">
+<span>Todos os dias no semáforo</span>
+<h2>Com fé e dedicação</h2>
+</div>
+
+<p style="line-height:1.9;color:#b5b5b5;margin-top:20px;">
+Além das contribuições online, os primos também vendem brownies nos semáforos para arrecadar recursos para a Jornada Mundial da Juventude. Cada ajuda recebida representa incentivo, apoio e força para continuar acreditando nesse sonho.
+</p>
+
+</div>
+
+</section>
+
+<section id="historia">
+
+<div class="section-header fade">
+<span>Nossa caminhada</span>
+<h2>Uma história construída com fé, união e apoio</h2>
+<p>
+O projeto nasceu da vontade de viver uma experiência transformadora na Jornada Mundial da Juventude. Desde então, amigos, familiares e pessoas da comunidade passaram a fazer parte dessa caminhada.
+</p>
+</div>
+
+<div class="cards">
+
+<div class="card fade">
+<div class="card-number">01</div>
+<h3>O começo</h3>
+<p>
+Tudo começou de forma simples, com a ideia de arrecadar recursos para participar da Jornada Mundial da Juventude.
+</p>
+</div>
+
+<div class="card fade">
+<div class="card-number">02</div>
+<h3>A comunidade</h3>
+<p>
+Com o tempo, amigos, familiares e pessoas da comunidade passaram a apoiar o projeto e compartilhar essa missão.
+</p>
+</div>
+
+<div class="card fade">
+<div class="card-number">03</div>
+<h3>O propósito</h3>
+<p>
+Mais do que arrecadar recursos, esse projeto representa perseverança, amizade, fé e dedicação.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="objetivo">
+
+<div class="section-header fade">
+<span>Objetivo</span>
+<h2>Para onde vai cada contribuição</h2>
+<p>
+Toda ajuda recebida contribui diretamente para tornar possível a participação na Jornada Mundial da Juventude.
+</p>
+</div>
+
+<div class="timeline">
+
+<div class="timeline-item fade">
+<div class="timeline-year">01</div>
+<div class="timeline-content">
+<h3>Passagens e transporte</h3>
+<p>
+Parte das doações será destinada aos custos de deslocamento e logística da viagem.
+</p>
+</div>
+</div>
+
+<div class="timeline-item fade">
+<div class="timeline-year">02</div>
+<div class="timeline-content">
+<h3>Hospedagem</h3>
+<p>
+As contribuições ajudam nos custos de hospedagem durante os dias do evento.
+</p>
+</div>
+</div>
+
+<div class="timeline-item fade">
+<div class="timeline-year">03</div>
+<div class="timeline-content">
+<h3>Preparação</h3>
+<p>
+O apoio também auxilia nos preparativos necessários para viver essa experiência.
+</p>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="doar">
+
+<div class="pix-box fade">
+<h2>Faça parte dessa missão</h2>
+
+<p>
+Cada contribuição representa mais um passo rumo à realização desse sonho. Mesmo uma pequena ajuda já faz diferença.
+</p>
+
+<div class="pix-key" id="pixKey">
+(43) 98820-9495
+</div>
+
+<div class="pix-buttons">
+<button class="copy" onclick="copiarPix()">Copiar chave PIX</button>
+</div>
+
+</div>
+
+</section>
+
+<section id="apoio">
+
+<div class="section-header fade">
+<span>Apoio</span>
+<h2>Cada pessoa faz parte dessa caminhada</h2>
+<p>
+Toda mensagem, compartilhamento ou contribuição fortalece ainda mais esse projeto.
+</p>
+</div>
+
+<div class="cards">
+
+<div class="card fade">
+<h3>Apoio diário</h3>
+<p>
+Os brownies são vendidos diariamente nos semáforos como forma de arrecadar recursos e aproximar ainda mais as pessoas dessa caminhada.
+</p>
+</div>
+
+<div class="card fade">
+<h3>Cada valor importa</h3>
+<p>
+Independentemente do valor, toda contribuição ajuda diretamente nos custos da viagem e fortalece o projeto.
+</p>
+</div>
+
+<div class="card fade">
+<h3>Uma missão compartilhada</h3>
+<p>
+Mais do que uma viagem, essa experiência representa fé, amadurecimento, amizade e perseverança.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="faq">
+
+<div class="section-header fade">
+<span>Dúvidas</span>
+<h2>Perguntas frequentes</h2>
+</div>
+
+<div class="faq">
+
+<div class="faq-item fade">
+<div class="faq-question">
+<span>O projeto é confiável?</span>
+<span>+</span>
+</div>
+<div class="faq-answer">
+O projeto foi criado para arrecadar apoio destinado à participação na Jornada Mundial da Juventude.
+</div>
+</div>
+
+<div class="faq-item fade">
+<div class="faq-question">
+<span>Como posso ajudar?</span>
+<span>+</span>
+</div>
+<div class="faq-answer">
+Você pode contribuir via PIX, compartilhar o projeto ou ajudar divulgando nas redes sociais.
+</div>
+</div>
+
+<div class="faq-item fade">
+<div class="faq-question">
+<span>Posso entrar em contato?</span>
+<span>+</span>
+</div>
+<div class="faq-answer">
+Sim. Existe um botão de WhatsApp no site para facilitar o contato.
+</div>
+</div>
+
+</div>
+
+</section>
+
+<footer>
+<div>
+Projeto JMJ • Brownie dos Primos
+</div>
+
+<div>
+Instagram: <a href="#">@browniesdosprimos</a>
+</div>
+</footer>
+
+<script>
+
+function copiarPix(){
+
+const chave = document.getElementById('pixKey').innerText;
+
+navigator.clipboard.writeText(chave);
+
+alert('Chave PIX copiada com sucesso.');
+
+}
+
+const faqItems = document.querySelectorAll('.faq-item');
+
+faqItems.forEach(item => {
+
+item.addEventListener('click', () => {
+item.classList.toggle('active');
+});
+
+});
+
+const observer = new IntersectionObserver(entries => {
+entries.forEach(entry => {
+if(entry.isIntersecting){
+entry.target.classList.add('show');
+}
+});
+});
+
+const hiddenElements = document.querySelectorAll('.fade');
+
+hiddenElements.forEach(el => observer.observe(el));
+
+</script>
+
+</body>
+</html>
+
+```
